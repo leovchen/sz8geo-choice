@@ -6,7 +6,7 @@
      · x 解析片 / images 配图      → 用的时候才缓存（stale-while-revalidate）
      · 导航请求                    → network-first，离线回落缓存
    版本号必须随构建同步，否则旧缓存不会失效。 */
-const BUILD = '2026-12-14-p';
+const BUILD = '2026-12-15-a';
 const CORE_CACHE  = 'sz8dgeo-core-'  + BUILD;
 const DATA_CACHE  = 'sz8dgeo-data-'  + BUILD;
 const IMG_CACHE   = 'sz8dgeo-img-'   + BUILD;
