@@ -1046,7 +1046,7 @@ async function fetchJS(url,globalName){
     const urls=(location.protocol==='https:'&&window.__CDN_BASE)?[cdnUrl(url),url]:[url];
     for(const u of urls){
       try{
-        r=await fetch(u,{cache:'force-cache'});
+        r=await fetch(u,{cache:'no-cache'});
         if(!r.ok) throw new Error(r.status);
         t=await r.text();
         if(!t || /^\s*</.test(t)) throw new Error('bad payload');
