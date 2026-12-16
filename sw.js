@@ -23,7 +23,7 @@ const CORE_ASSETS = [
 
 /* 后台补缓存清单：拿题/搜索要用，但不阻塞安装 */
 const X_COUNT = 26;   // 解析片数量，随构建同步（当前 x0..x25）
-const WARM_ASSETS = ['./data/d2.js','./data/d1.js','./data/t2.js','./data/t1.js'];
+const WARM_ASSETS = ['./data/d2.r2.js','./data/d1.r2.js','./data/t2.r2.js','./data/t1.r2.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -57,7 +57,7 @@ self.addEventListener('activate', e => {
    这样断网也能看解析。两批都用串行 + 单文件失败跳过，不跟首屏抢带宽。 */
 function allExplPaths() {
   const out = [];
-  for (let i = 0; i < X_COUNT; i++) out.push('./data/x' + i + '.js');
+  for (let i = 0; i < X_COUNT; i++) out.push('./data/x' + i + '.r2.js');
   return out;
 }
 let _warming = null;
