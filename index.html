@@ -11,7 +11,7 @@
 <link rel="dns-prefetch" href="//leovchen.github.io">
 <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
-<script>window.__CDN_READY=true;window.__CDN_BASE="";window.__IMG_BASE="https://gcore.jsdelivr.net/gh/leovchen/sz8geo-choice@main/";
+<script>window.__CDN_READY=true;window.__CDN_BASE="https://fastly.jsdelivr.net/gh/leovchen/sz8geo-choice@main/";window.__IMG_BASE="https://gcore.jsdelivr.net/gh/leovchen/sz8geo-choice@main/";
 /* CDN 图片偶发失败时回退同源，保证题图始终可见 */
 window.addEventListener('error',function(e){
   var t=e.target;
@@ -1046,7 +1046,7 @@ async function fetchJS(url,globalName){
     const urls=(location.protocol==='https:'&&window.__CDN_BASE)?[cdnUrl(url),url]:[url];
     for(const u of urls){
       try{
-        r=await fetch(u,{cache:'no-store'});
+        r=await fetch(u,{cache:'force-cache'});
         if(!r.ok) throw new Error(r.status);
         t=await r.text();
         if(!t || /^\s*</.test(t)) throw new Error('bad payload');
